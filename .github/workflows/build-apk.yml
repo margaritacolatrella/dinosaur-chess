@@ -1,0 +1,29 @@
+name: Build APK (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: firebelley/godot-export@v6
+        with:
+          godot-version: 4.3.0
+          export-templates: true
+          package-name: com.margarita.dinosaurchess
+          preset: Android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DinosaurChess-debug-apk
+          path: |
+            **/*.apk
