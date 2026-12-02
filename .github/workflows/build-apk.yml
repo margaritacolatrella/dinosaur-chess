@@ -59,7 +59,7 @@ jobs:
 
       - name: Verify APK
         run: |
-          APK="dinosaur_chess/build/DinosaurChess-debug.apk"
+          APK="dinosaur_chess/build/Android/DinosaurChess-debug.apk"
           if [ ! -s "$APK" ]; then
             echo "::error::No se encontró el APK esperado: $APK"
             find dinosaur_chess -type f -name "*.apk" -print
@@ -71,6 +71,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Ajedrez-Jurasico-Android-APK
-          path: dinosaur_chess/build/DinosaurChess-debug.apk
+          path: dinosaur_chess/build/Android/DinosaurChess-debug.apk
           if-no-files-found: error
           retention-days: 14
