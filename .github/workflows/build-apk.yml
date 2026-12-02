@@ -34,6 +34,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
 
       - name: Export Android APK with Godot 4.3
         uses: firebelley/godot-export@v8.0.0
